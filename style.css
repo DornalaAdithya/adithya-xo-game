@@ -1,0 +1,209 @@
+@import url("https://fonts.googleapis.com/css2?family=BBH+Bartle&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto Condensed", sans-serif;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background-color: #c3def0;
+  color: #111827;
+}
+main {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+h1 {
+  text-align: center;
+  /* border: 5px solid black; */
+  width: 60%;
+  border-radius: 30px;
+  margin: 10px 0;
+}
+
+h1 span {
+  color: #1a1ac2;
+  font-style: italic;
+}
+
+#winnerAnnouncement {
+  color: red;
+  font-weight: bold;
+}
+
+#gameWindow {
+  width: 90%;
+  height: 100%;
+  margin: 10px 10px;
+  /* border: 2px solid black; */
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 10px;
+}
+
+#window {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#turnText {
+  /* border: 2px solid black; */
+  width: 70%;
+  text-align: center;
+}
+
+#game {
+  width: 500px;
+  aspect-ratio: 1 / 1;
+  /* border: 1px solid black; */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+  padding: 10px;
+}
+.box {
+  cursor: pointer;
+  background-color: rgba(124, 140, 173, 0.722);
+  border-radius: 12px;
+  border: none;
+  font-size: 5.5rem;
+  font-weight: bold;
+  color: rgb(23, 21, 21);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.box:hover {
+  background-color: rgba(91, 123, 187, 0.722);
+}
+
+.box:active {
+  transform: scale(0.97);
+}
+
+@keyframes blinkBox {
+  0% {
+    background-color: #81c784;
+    transform: scale(1);
+  }
+  50% {
+    background-color: #4caf50;
+    transform: scale(1.1);
+  }
+  100% {
+    background-color: #81c784;
+    transform: scale(1);
+  }
+}
+
+.blink {
+  animation: blinkBox 0.8s infinite;
+}
+
+/* #chance {
+  width: 30%;
+  border: 1px solid black;
+  height: 90%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-direction: column;
+  font-size: x-large;
+} */
+
+#winnerAnnouncement {
+  /* border: 2px solid black; */
+  width: 60%;
+  height: 20%;
+  text-align: center;
+  font-size: 2.7rem;
+  line-height: 1.5;
+  animation: zoomPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes zoomPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+#restart {
+  border: none;
+  width: 9rem;
+  height: 3rem;
+  background-color: #111827;
+  color: aliceblue;
+  border-radius: 4.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#restart:hover {
+  background-color: #202022;
+}
+
+#restart:active {
+  transform: scale(0.97);
+}
+
+#chance {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.player-row {
+  display: grid;
+  grid-template-columns: 120px auto;
+  width: 100%;
+}
+
+.player-row b {
+  white-space: nowrap;
+  text-align: left;
+}
+
+.player-row span {
+  font-weight: 600;
+}
+
+b,
+#player1,
+#player2 {
+  font-size: 25px;
+}
+
+@media (max-width: 950px) {
+  #gameWindow {
+    flex-direction: column;
+    justify-content: space-between;
+    height: auto;
+    gap: 30px;
+  }
+
+  #game {
+    width: min(90vw, 320px);
+  }
+
+  #winnerAnnouncement {
+    font-size: 1.8rem;
+  }
+}
